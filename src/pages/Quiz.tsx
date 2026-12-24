@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock, RotateCcw, XCircle } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { GlassButton } from '../components/GlassButton';
 import { useApp } from '../context/AppContext';
 import { scoreQuizAttempt } from '../utils/studyStats';
 
@@ -38,7 +39,6 @@ export const Quiz: React.FC = () => {
         note="Sample question sets displayed · Adaptive AI quiz generation connects in a later capstone milestone."
       />
 
-      {/* Quiz Set Selector */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {quizzes.map((quiz) => {
           const active = quiz.id === activeQuiz.id;
@@ -47,15 +47,17 @@ export const Quiz: React.FC = () => {
               key={quiz.id}
               type="button"
               onClick={() => handleSwitchQuiz(quiz.id)}
-              className={`glass-surface rounded-xl p-5 text-left transition-colors ${
-                active
-                  ? 'border-cyan-400/45 bg-cyan-500/12'
-                  : 'hover:border-slate-600'
+              className={`glass-btn rounded-2xl p-5 text-left ${
+                active ? 'glass-btn-primary' : 'glass-btn-secondary'
               }`}
             >
-              <p className="text-xs font-medium text-cyan-300">{quiz.subject}</p>
-              <h2 className="mt-1 font-display text-base font-semibold text-white">{quiz.title}</h2>
-              <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400">
+              <p className={`text-xs font-semibold ${active ? 'text-cyan-100' : 'text-blue-600'}`}>
+                {quiz.subject}
+              </p>
+              <h2 className={`mt-1 font-display text-base font-semibold ${active ? 'text-white' : 'text-[#0F172A]'}`}>
+                {quiz.title}
+              </h2>
+              <div className={`mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${active ? 'text-blue-100' : 'text-slate-500'}`}>
                 <span className="inline-flex items-center gap-1 font-mono tabular-nums">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {quiz.durationMinutes}m
@@ -66,8 +68,11 @@ export const Quiz: React.FC = () => {
                 <span>{quiz.difficulty}</span>
               </div>
               {quiz.lastScore !== undefined && (
-                <p className="mt-2.5 text-xs text-slate-300 font-mono tabular-nums">
-                  Last score: <span className="text-cyan-300 font-semibold">{quiz.lastScore}%</span>
+                <p className={`mt-2.5 text-xs font-mono tabular-nums ${active ? 'text-white/90' : 'text-slate-600'}`}>
+                  Last score:{' '}
+                  <span className={`font-semibold ${active ? 'text-cyan-100' : 'text-blue-600'}`}>
+                    {quiz.lastScore}%
+                  </span>
                 </p>
               )}
             </button>
@@ -75,22 +80,21 @@ export const Quiz: React.FC = () => {
         })}
       </div>
 
-      {/* Active Quiz Runner */}
-      <section className="glass-surface rounded-xl p-6 sm:p-8 space-y-8">
-        <div className="flex flex-col gap-3 pb-5 border-b border-slate-800/70 sm:flex-row sm:items-center sm:justify-between">
+      <section className="surface-card rounded-2xl p-6 sm:p-8 space-y-8">
+        <div className="flex flex-col gap-3 pb-5 border-b border-slate-100 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-xl font-bold text-white">{activeQuiz.title}</h2>
-            <p className="mt-1 text-xs text-slate-400 font-mono tabular-nums">
+            <h2 className="font-display text-xl font-bold text-[#0F172A]">{activeQuiz.title}</h2>
+            <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
               Answered {answeredCount} of {activeQuiz.questions.length}
             </p>
           </div>
 
           {submitted && (
             <div className="text-left sm:text-right">
-              <p className="font-display text-2xl font-bold text-cyan-300 tabular-nums">
+              <p className="font-display text-2xl font-bold text-blue-600 tabular-nums">
                 {result.percentage}%
               </p>
-              <p className="text-xs text-slate-400 font-mono tabular-nums">
+              <p className="text-xs text-slate-500 font-mono tabular-nums">
                 {result.correct} / {result.total} correct
               </p>
             </div>
@@ -104,8 +108,8 @@ export const Quiz: React.FC = () => {
 
             return (
               <fieldset key={question.id} className="space-y-3">
-                <legend className="text-sm sm:text-base font-medium text-slate-100 leading-snug">
-                  <span className="mr-2 font-mono text-xs text-cyan-400 tabular-nums">
+                <legend className="text-sm sm:text-base font-medium text-[#0F172A] leading-snug">
+                  <span className="mr-2 font-mono text-xs font-semibold text-blue-600 tabular-nums">
                     Q{qIndex + 1}.
                   </span>
                   {question.prompt}
@@ -117,14 +121,13 @@ export const Quiz: React.FC = () => {
                     const isRightOption = submitted && optIndex === question.correctIndex;
                     const isWrongPick = submitted && isPicked && optIndex !== question.correctIndex;
 
-                    let styleClass =
-                      'border-slate-700/80 bg-[#081226]/70 text-slate-300 hover:border-slate-500 hover:text-white';
+                    let styleClass = 'glass-btn glass-btn-ghost text-slate-800';
                     if (isRightOption) {
-                      styleClass = 'border-emerald-500/50 bg-emerald-500/12 text-emerald-200';
+                      styleClass = 'glass-btn glass-btn-success';
                     } else if (isWrongPick) {
-                      styleClass = 'border-rose-500/50 bg-rose-500/12 text-rose-200';
+                      styleClass = 'glass-btn glass-btn-danger';
                     } else if (isPicked) {
-                      styleClass = 'border-cyan-400/60 bg-cyan-500/15 text-white';
+                      styleClass = 'glass-btn glass-btn-primary';
                     }
 
                     return (
@@ -135,11 +138,11 @@ export const Quiz: React.FC = () => {
                         onClick={() =>
                           setAnswers((prev) => ({ ...prev, [question.id]: optIndex }))
                         }
-                        className={`flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-colors disabled:cursor-default ${styleClass}`}
+                        className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium ${styleClass}`}
                       >
                         <span>{option}</span>
-                        {isRightOption && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />}
-                        {isWrongPick && <XCircle className="h-4 w-4 shrink-0 text-rose-400" />}
+                        {isRightOption && <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />}
+                        {isWrongPick && <XCircle className="h-4 w-4 shrink-0 text-rose-600" />}
                       </button>
                     );
                   })}
@@ -148,7 +151,7 @@ export const Quiz: React.FC = () => {
                 {submitted && (
                   <p
                     className={`text-xs leading-relaxed ${
-                      isCorrect ? 'text-emerald-300/90' : 'text-slate-300'
+                      isCorrect ? 'text-emerald-700' : 'text-slate-600'
                     }`}
                   >
                     <span className="font-semibold">
@@ -162,31 +165,27 @@ export const Quiz: React.FC = () => {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/70">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
           {submitted ? (
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-cyan-400/40"
-            >
+            <GlassButton variant="secondary" size="md" onClick={handleReset}>
               <RotateCcw className="h-4 w-4" />
               <span>Retake Quiz</span>
-            </button>
+            </GlassButton>
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Select an answer for each question to submit this practice check.
             </p>
           )}
 
           {!submitted && (
-            <button
-              type="button"
+            <GlassButton
+              variant="primary"
+              size="md"
               disabled={answeredCount < activeQuiz.questions.length}
               onClick={handleSubmit}
-              className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-[#060D1F] transition-all hover:from-cyan-400 hover:to-blue-500 disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              Submit Answers
-            </button>
+              <span>Submit Answers</span>
+            </GlassButton>
           )}
         </div>
       </section>

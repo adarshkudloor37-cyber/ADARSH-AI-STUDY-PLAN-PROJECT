@@ -11,7 +11,7 @@ export const AppShell: React.FC = () => {
   const { toast } = useApp();
 
   return (
-    <div className="min-h-screen canvas-backdrop text-slate-100">
+    <div className="min-h-screen canvas-light text-[#0F172A]">
       <Sidebar mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
 
       <div className="lg:pl-64 flex min-h-screen flex-col">
@@ -22,10 +22,10 @@ export const AppShell: React.FC = () => {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={location.pathname}
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Outlet />
               </motion.div>
@@ -34,7 +34,6 @@ export const AppShell: React.FC = () => {
         </main>
       </div>
 
-      {/* Subtle transient confirmation toast */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -45,7 +44,7 @@ export const AppShell: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.18 }}
-            className="fixed bottom-5 right-5 z-50 rounded-xl border border-cyan-400/30 bg-[#0D1A35]/95 px-4 py-3 text-sm font-medium text-slate-100 shadow-xl backdrop-blur-md"
+            className="fixed bottom-5 right-5 z-50 rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-medium text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
           >
             {toast.text}
           </motion.div>

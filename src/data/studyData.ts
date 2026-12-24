@@ -111,7 +111,7 @@ export interface AppSettings {
 }
 
 export const STUDENT_AVATAR_URL = '/src/assets/images/student_avatar_1798095977784.jpg';
-export const AUTH_HERO_IMAGE_URL = '/src/assets/images/auth_hero_study_1798095977363.jpg';
+export const AUTH_HERO_IMAGE_URL = '/src/assets/images/auth_hero_light_1798096505689.jpg';
 
 export const initialStudentProfile: StudentProfile = {
   name: 'Ananya Rao',

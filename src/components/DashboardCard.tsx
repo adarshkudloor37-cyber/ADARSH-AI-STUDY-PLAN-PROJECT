@@ -14,10 +14,10 @@ interface DashboardCardProps {
 }
 
 const ACCENT_ICON: Record<NonNullable<DashboardCardProps['accent']>, string> = {
-  cyan: 'text-cyan-400 bg-cyan-500/12 border-cyan-400/20',
-  blue: 'text-blue-400 bg-blue-500/12 border-blue-400/20',
-  emerald: 'text-emerald-400 bg-emerald-500/12 border-emerald-400/20',
-  amber: 'text-amber-400 bg-amber-500/12 border-amber-400/20',
+  cyan: 'text-cyan-600 bg-cyan-50 border-cyan-100',
+  blue: 'text-blue-600 bg-blue-50 border-blue-100',
+  emerald: 'text-emerald-600 bg-emerald-50 border-emerald-100',
+  amber: 'text-amber-600 bg-amber-50 border-amber-100',
 };
 
 export const DashboardCard: React.FC<DashboardCardProps> = ({
@@ -26,18 +26,18 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
   detail,
   icon: Icon,
   trend,
-  accent = 'cyan',
+  accent = 'blue',
 }) => {
   return (
-    <div className="glass-surface rounded-xl p-5 transition-colors duration-150 hover:border-cyan-400/30">
+    <div className="surface-card surface-card-hover rounded-2xl p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-medium text-slate-400">{label}</p>
-        <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${ACCENT_ICON[accent]}`}>
+        <p className="text-sm font-medium text-slate-500">{label}</p>
+        <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${ACCENT_ICON[accent]}`}>
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </div>
       </div>
 
-      <p className="mt-4 font-display text-3xl font-bold tracking-tight text-white tabular-nums">
+      <p className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] tabular-nums">
         {value}
       </p>
 
@@ -46,10 +46,10 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
           <span
             className={`inline-flex items-center gap-1 font-medium tabular-nums ${
               trend.direction === 'up'
-                ? 'text-emerald-400'
+                ? 'text-emerald-600'
                 : trend.direction === 'down'
-                  ? 'text-amber-400'
-                  : 'text-slate-400'
+                  ? 'text-amber-600'
+                  : 'text-slate-500'
             }`}
           >
             {trend.direction === 'up' && <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -58,11 +58,11 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
           </span>
         )}
         {trend && (
-          <span className="text-slate-600" aria-hidden="true">
+          <span className="text-slate-300" aria-hidden="true">
             ·
           </span>
         )}
-        <span className="text-slate-400">{detail}</span>
+        <span className="text-slate-500">{detail}</span>
       </div>
     </div>
   );

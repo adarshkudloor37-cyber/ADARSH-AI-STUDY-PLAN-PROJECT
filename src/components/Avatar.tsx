@@ -25,7 +25,7 @@ export const Avatar: React.FC<AvatarProps> = ({ src, name, size = 'md' }) => {
     return (
       <div
         aria-label={name}
-        className={`${SIZE_MAP[size]} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500/30 to-blue-600/40 border border-cyan-400/30 font-display font-semibold text-cyan-100`}
+        className={`${SIZE_MAP[size]} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-cyan-100 border border-blue-200 font-display font-semibold text-blue-700`}
       >
         {initials || 'ST'}
       </div>
@@ -38,7 +38,7 @@ export const Avatar: React.FC<AvatarProps> = ({ src, name, size = 'md' }) => {
       alt={name}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`${SIZE_MAP[size]} shrink-0 rounded-full object-cover object-top border border-slate-700/80`}
+      className={`${SIZE_MAP[size]} shrink-0 rounded-full object-cover object-top border border-slate-200 shadow-xs`}
     />
   );
 };

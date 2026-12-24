@@ -44,7 +44,7 @@ export const Analytics: React.FC = () => {
           value={`${avgMastery}%`}
           detail="Across 5 semester subjects"
           icon={Award}
-          accent="cyan"
+          accent="blue"
           trend={{ direction: 'up', text: '+4% monthly' }}
         />
         <DashboardCard
@@ -52,7 +52,7 @@ export const Analytics: React.FC = () => {
           value={`${totalHours}h`}
           detail="This semester"
           icon={Clock}
-          accent="blue"
+          accent="cyan"
         />
         <DashboardCard
           label="Quizzes Completed"
@@ -75,9 +75,9 @@ export const Analytics: React.FC = () => {
           <ProgressChart data={weeklyStudyData} defaultMode="scores" />
         </div>
 
-        <section className="xl:col-span-5 glass-surface rounded-xl p-5 sm:p-6">
-          <h2 className="font-display text-lg font-semibold text-white">Mastery by Subject</h2>
-          <p className="mt-0.5 text-sm text-slate-400">
+        <section className="xl:col-span-5 surface-card rounded-2xl p-5 sm:p-6">
+          <h2 className="font-display text-lg font-semibold text-[#0F172A]">Mastery by Subject</h2>
+          <p className="mt-0.5 text-sm text-slate-500">
             Amber bars mark courses currently below your 75% target threshold.
           </p>
 
@@ -88,7 +88,7 @@ export const Analytics: React.FC = () => {
                 layout="vertical"
                 margin={{ top: 0, right: 16, left: 4, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
                 <XAxis
                   type="number"
                   domain={[0, 100]}
@@ -103,23 +103,24 @@ export const Analytics: React.FC = () => {
                   width={56}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#CBD5E1', fontSize: 12 }}
+                  tick={{ fill: '#334155', fontSize: 12 }}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(148,163,184,0.06)' }}
+                  cursor={{ fill: 'rgba(37,99,235,0.05)' }}
                   contentStyle={{
-                    backgroundColor: '#0A1630',
-                    borderColor: 'rgba(34,211,238,0.28)',
+                    backgroundColor: '#FFFFFF',
+                    borderColor: '#CBD5E1',
                     borderRadius: '10px',
+                    boxShadow: '0 8px 24px rgba(15,23,42,0.08)',
                     fontSize: '12px',
-                    color: '#F1F5F9',
+                    color: '#0F172A',
                   }}
                 />
                 <Bar dataKey="mastery" name="Mastery (%)" radius={[0, 6, 6, 0]} barSize={20}>
                   {subjectPerformanceData.map((entry) => (
                     <Cell
                       key={entry.code}
-                      fill={entry.mastery < 75 ? '#F59E0B' : '#22D3EE'}
+                      fill={entry.mastery < 75 ? '#F59E0B' : '#2563EB'}
                     />
                   ))}
                 </Bar>
@@ -129,13 +130,12 @@ export const Analytics: React.FC = () => {
         </section>
       </div>
 
-      {/* Detailed Course Breakdown Table */}
-      <section className="glass-surface rounded-xl p-5 sm:p-6">
-        <h2 className="font-display text-lg font-semibold text-white">Course Breakdown</h2>
+      <section className="surface-card rounded-2xl p-5 sm:p-6">
+        <h2 className="font-display text-lg font-semibold text-[#0F172A]">Course Breakdown</h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-800/70 text-xs font-medium text-slate-400">
+              <tr className="border-b border-slate-200/80 text-xs font-medium text-slate-500">
                 <th className="py-3 pr-4">Subject</th>
                 <th className="py-3 px-4 text-right">Mastery</th>
                 <th className="py-3 px-4 text-right">Trend</th>
@@ -144,30 +144,30 @@ export const Analytics: React.FC = () => {
                 <th className="py-3 pl-4">Topic to Review</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-slate-100">
               {subjectPerformanceData.map((row) => (
-                <tr key={row.code} className="hover:bg-slate-800/25 transition-colors">
+                <tr key={row.code} className="hover:bg-slate-50/80 transition-colors">
                   <td className={`${rowPad} pr-4`}>
-                    <span className="font-medium text-slate-100">{row.subject}</span>
-                    <span className="ml-2 font-mono text-xs text-slate-500">{row.code}</span>
+                    <span className="font-medium text-[#0F172A]">{row.subject}</span>
+                    <span className="ml-2 font-mono text-xs text-slate-400">{row.code}</span>
                   </td>
-                  <td className={`${rowPad} px-4 text-right font-mono tabular-nums font-semibold text-white`}>
+                  <td className={`${rowPad} px-4 text-right font-mono tabular-nums font-semibold text-[#0F172A]`}>
                     {row.mastery}%
                   </td>
                   <td
-                    className={`${rowPad} px-4 text-right font-mono tabular-nums text-xs font-medium ${
-                      row.trend >= 0 ? 'text-emerald-400' : 'text-amber-400'
+                    className={`${rowPad} px-4 text-right font-mono tabular-nums text-xs font-semibold ${
+                      row.trend >= 0 ? 'text-emerald-600' : 'text-amber-600'
                     }`}
                   >
                     {row.trend >= 0 ? `+${row.trend}%` : `${row.trend}%`}
                   </td>
-                  <td className={`${rowPad} px-4 text-right font-mono tabular-nums text-slate-300`}>
+                  <td className={`${rowPad} px-4 text-right font-mono tabular-nums text-slate-700`}>
                     {row.quizzesCompleted}
                   </td>
-                  <td className={`${rowPad} px-4 text-right font-mono tabular-nums text-slate-300`}>
+                  <td className={`${rowPad} px-4 text-right font-mono tabular-nums text-slate-700`}>
                     {row.hoursLogged}h
                   </td>
-                  <td className={`${rowPad} pl-4 text-slate-400`}>{row.weakTopic}</td>
+                  <td className={`${rowPad} pl-4 text-slate-600`}>{row.weakTopic}</td>
                 </tr>
               ))}
             </tbody>
